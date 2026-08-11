@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: member-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/member-service
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+        type: SYNC
+        annotation-scanner:
+          enabled: true
+        streamable-http:
+          mcp-endpoint: /mcp
+
+server:
+  port: 8090
+
+logging:
+  level:
+    com.org.memberservice.mcp: INFO
